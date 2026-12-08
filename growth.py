@@ -21,6 +21,7 @@ Commands:
   python growth.py reschedule 2026-12-01  # move the plan so day 1 is that date
   python growth.py status                 # show the plan's first/last day
   python growth.py buffer-check           # test BUFFER_API_KEY and list connected channels
+  python growth.py requeue reels          # re-send Instagram posts from today on (after switching accounts)
   python growth.py add-platform x         # write posts for one more platform into the current plan
   python growth.py drop-platform pinterest
 
@@ -625,6 +626,19 @@ def _write_buffer_csv(q: list) -> None:
                 w.writerow([x["date"], x["time"], x["platform"], x["text"], x["image"], x["status"]])
 
 
+def requeue(plat: str, start: dt.date) -> None:
+    """Mark one platform's posts from `start` onward as not-yet-sent, e.g. after switching
+    the Buffer account (Buffer drops a disconnected channel's queue)."""
+    p = OUT / "queue.json"
+    q = json.loads(p.read_text())
+    n = 0
+    for x in q:
+        if x["platform"] == plat and x["date"] >= start.isoformat() and x["status"] in ("queued", "error"):
+            x["status"] = "ready"; x.pop("error", None); n += 1
+    p.write_text(json.dumps(q, indent=2, ensure_ascii=False))
+    print(f"requeue: {n} {plat} post(s) from {start} will be sent again on the next run")
+
+
 def status() -> None:
     q = json.loads((OUT / "queue.json").read_text())
     dates = sorted({x["date"] for x in q})
@@ -639,7 +653,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("cmd", choices=["plan30", "repurpose", "images", "blog", "hubspot", "publish",
                                     "daily", "reschedule", "status", "add-platform", "drop-platform",
-                                    "buffer-check"])
+                                    "buffer-check", "requeue"])
     ap.add_argument("text", nargs="?")
     ap.add_argument("--book", default=str(HERE / "book.json"))
     ap.add_argument("--live", action="store_true")
@@ -667,6 +681,10 @@ def main() -> None:
         if not a.text:
             sys.exit("Usage: python growth.py reschedule YYYY-MM-DD")
         reschedule(dt.date.fromisoformat(a.text))
+    elif a.cmd == "requeue":
+        if not a.text:
+            sys.exit("Usage: python growth.py requeue reels   (platforms: reels, facebook, tiktok)")
+        requeue(a.text, today)
     elif a.cmd == "buffer-check":
         if not os.environ.get("BUFFER_API_KEY", "").strip():
             sys.exit("BUFFER_API_KEY is empty in .env")
