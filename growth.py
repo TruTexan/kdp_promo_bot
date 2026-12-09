@@ -22,6 +22,7 @@ Commands:
   python growth.py status                 # show the plan's first/last day
   python growth.py buffer-check           # test BUFFER_API_KEY and list connected channels
   python growth.py requeue reels          # re-send Instagram posts from today on (after switching accounts)
+  python growth.py tiktok-images          # give every TikTok post from today on its own image
   python growth.py add-platform x         # write posts for one more platform into the current plan
   python growth.py drop-platform pinterest
 
@@ -34,6 +35,7 @@ import csv
 import datetime as dt
 import json
 import os
+import random
 import re
 import sys
 import urllib.request
@@ -46,7 +48,7 @@ import llm
 # Platforms: the 10 repurposing targets. Auto = Buffer can schedule it.
 # ---------------------------------------------------------------------------
 PLATFORMS = {
-    "tiktok":    {"auto": True,  "limit": 2200, "fmt": "TikTok PHOTO post caption (it goes under an image card, not a video): hook as the first line, 2–4 short lines in a BookTok voice, CTA 'link in bio', then 3–5 hashtags including #BookTok"},
+    "tiktok":    {"auto": True,  "limit": 2200, "fmt": "TikTok PHOTO post caption (it goes under an image card, not a video): hook as the first line, 2–4 short lines in a BookTok voice, CTA 'link in bio', then 2–3 hashtags including #BookTok. Never mention other books, films or authors"},
     "reels":     {"auto": True,  "limit": 2200, "fmt": "Instagram Reel script + caption, hook first line, 3–5 hashtags"},
     "facebook":  {"auto": True,  "limit": 1500, "fmt": "conversational Facebook post ending in a question"},
     "pinterest": {"auto": True,  "limit": 500,  "fmt": "Pin title (≤100 chars) + keyword-rich description (≤500 chars)"},
@@ -211,6 +213,12 @@ def plan30(book: dict) -> list[dict]:
         for q in queue:
             if q["auto"]:
                 w.writerow([q["date"], q["time"], q["platform"], q["text"], q["image"], q["status"]])
+    if any(x["platform"] == "tiktok" for x in queue):
+        try:
+            tiktok_images(book, start)
+            queue = json.loads((OUT / "queue.json").read_text())
+        except Exception as ex:
+            print(f"  (tiktok images skipped: {ex})")
     ready = sum(q["status"] == "ready" for q in queue)
     print(f"plan30: {days} days, {len(queue)} posts ({ready} ready) -> out/daily/, "
           f"out/queue.json, out/buffer_queue.csv")
@@ -226,14 +234,17 @@ SIZES = {"tiktok": (1080, 1920), "reels": (1080, 1350), "pinterest": (1000, 1500
 
 def _font(size: int, bold: bool = False):
     from PIL import ImageFont
-    for name in (["DejaVuSerif-Bold.ttf", "DejaVuSans-Bold.ttf"] if bold
-                 else ["DejaVuSerif.ttf", "DejaVuSans.ttf"]):
+    for name in (["DejaVuSerif-Bold.ttf", "georgiab.ttf", "timesbd.ttf", "Georgia Bold.ttf", "DejaVuSans-Bold.ttf"] if bold
+                 else ["DejaVuSerif.ttf", "georgia.ttf", "times.ttf", "Georgia.ttf", "DejaVuSans.ttf"]):
         for base in ("/usr/share/fonts/truetype/dejavu/", "C:/Windows/Fonts/", "/Library/Fonts/", ""):
             try:
                 return ImageFont.truetype(base + name, size)
             except OSError:
                 continue
-    return ImageFont.load_default()
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
 
 
 def images(book: dict) -> None:
@@ -309,6 +320,72 @@ def images(book: dict) -> None:
 # ---------------------------------------------------------------------------
 # HubSpot free CRM + blog drafts
 # ---------------------------------------------------------------------------
+TT_CROPS = [  # (centre x, centre y, width) on cover.jpg, below the title lettering
+    (150, 720, 300), (200, 640, 280), (520, 660, 250), (505, 745, 310), (420, 790, 240),
+    (560, 745, 300), (360, 760, 311), (280, 700, 270), (560, 720, 220)]
+TT_TINTS = [(0.85, 0.95, 1.12), (1.10, 0.95, 0.80), (0.95, 0.95, 1.0), (1.12, 0.85, 0.82), (0.90, 1.0, 1.05)]
+
+
+def tiktok_images(book: dict, start: dt.date) -> None:
+    """Give every TikTok post from `start` on its own image (crop, colour, headline, layout differ
+    each day), so TikTok never sees the same picture twice."""
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
+    p = OUT / "queue.json"
+    q = json.loads(p.read_text())
+    cover = Image.open(HERE / book.get("brand", {}).get("cover_image", "cover.jpg")).convert("RGB")
+    sx = cover.width / 716
+    heads = [book.get("hook", ""), book.get("tagline", "")] + list(book.get("excerpts", []))
+    heads = [h.strip('"\u201c\u201d ') for h in heads if h and len(h) <= 120]
+    out_dir = OUT / "images" / "tiktok"; out_dir.mkdir(parents=True, exist_ok=True)
+    W, H = 1080, 1920
+    gold, white = (214, 168, 92), (236, 232, 222)
+    items = sorted((x for x in q if x["platform"] == "tiktok" and x["date"] >= start.isoformat()),
+                   key=lambda x: x["date"])
+    for i, x in enumerate(items):
+        n = dt.date.fromisoformat(x["date"]).toordinal()
+        r = random.Random(n)
+        cx, cy, w = TT_CROPS[n % len(TT_CROPS)]
+        w = w * r.uniform(0.90, 1.0); cx += r.uniform(-25, 25)
+        h = w * 16 / 9
+        cy = min(max(cy + r.uniform(-20, 20), 470 + h / 2), 1024 - h / 2)
+        cx = min(max(cx, w / 2), 716 - w / 2)
+        im = cover.crop(tuple(int(v * sx) for v in (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)))
+        im = im.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.0))
+        if (n // len(TT_CROPS)) % 2:
+            im = ImageOps.mirror(im)
+        tr, tg, tb = TT_TINTS[n % len(TT_TINTS)]
+        rch, gch, bch = im.split()
+        im = Image.merge("RGB", (rch.point(lambda v: min(255, int(v * tr))), gch.point(lambda v: min(255, int(v * tg))),
+                                 bch.point(lambda v: min(255, int(v * tb)))))
+        im = ImageEnhance.Brightness(im).enhance(r.uniform(0.62, 0.8))
+        d = ImageDraw.Draw(im)
+        head = heads[n % len(heads)] if heads else book["title"]
+        f = _font(int(W * 0.062), True); fs = _font(int(W * 0.036))
+        lines, cur = [], ""
+        for word in head.split():
+            t = (cur + " " + word).strip()
+            if d.textlength(t, font=f) <= W * 0.82: cur = t
+            else: lines.append(cur); cur = word
+        lines.append(cur)
+        lh = int(f.size * 1.25); block = lh * len(lines) + int(fs.size * 2.2)
+        pos = n % 3
+        y = int(H * 0.14) if pos == 0 else int(H * 0.40 - block / 2) if pos == 1 else int(H * 0.62)
+        shade = Image.new("L", (W, H), 0); sd = ImageDraw.Draw(shade)
+        sd.rectangle([0, y - 70, W, y + block + 70], fill=150)
+        im = Image.composite(Image.new("RGB", (W, H), (12, 13, 16)), im, shade.filter(ImageFilter.GaussianBlur(60)))
+        d = ImageDraw.Draw(im)
+        for line in lines:
+            d.text(((W - d.textlength(line, font=f)) / 2, y), line, font=f, fill=white); y += lh
+        y += int(fs.size * 0.6)
+        tag = f"{book['title'].upper()}  \u00b7  {book['author'].upper()}"
+        d.text(((W - d.textlength(tag, font=fs)) / 2, y), tag, font=fs, fill=gold)
+        name = f"{x['date']}.jpg"
+        im.save(out_dir / name, quality=90)
+        x["image"] = f"out/images/tiktok/{name}"
+    p.write_text(json.dumps(q, indent=2, ensure_ascii=False))
+    print(f"tiktok-images: {len(items)} unique TikTok images from {start} -> out/images/tiktok/")
+
+
 def blog(book: dict) -> None:
     (OUT / "blog").mkdir(parents=True, exist_ok=True)
     topics = ["bts", "trope", "character", "author"]
@@ -361,12 +438,38 @@ def _section(text: str, label: str) -> str | None:
     return m.group(1).strip() if m and m.group(1).strip() else None
 
 
+TIKTOK_TAGS = [["#BookTok", "#SciFiBooks"], ["#BookTok", "#FirstContact"], ["#SciFiThriller", "#BookTok"],
+               ["#BookTok", "#ScienceFiction", "#NewRead"], ["#BookTok", "#SpyThriller"], ["#BookTok", "#SciFiReads"]]
+TIKTOK_CTA = ["Link in bio.", "", "Out now on Kindle.", "Would you answer the signal?", "",
+              "Sample the first pages on Amazon.", "Now on Kindle and in paperback.", ""]
+
+
+def tiktok_caption(book: dict, text: str, day: str) -> str:
+    """TikTok-safe caption: no other books/authors, 2-3 rotating hashtags, varied call to action."""
+    n = dt.date.fromisoformat(day).toordinal()
+    comps = [c.lower() for c in book.get("comparable_titles", [])]
+    lines = []
+    for line in text.splitlines():
+        low = line.lower()
+        if any(c in low for c in comps) or re.search(r"\bfans\b.*\bfor you\b", low):
+            continue
+        line = re.sub(r"(?i)\s*link in bio\.?", "", line)
+        line = re.sub(r"#\w+", "", line).strip()
+        lines.append(line)
+    body = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    cta = TIKTOK_CTA[n % len(TIKTOK_CTA)]
+    tags = " ".join(TIKTOK_TAGS[n % len(TIKTOK_TAGS)])
+    return "\n\n".join(p for p in (body, cta, tags) if p)[:2200]
+
+
 def payload_for(book: dict, x: dict) -> dict:
     """What Zapier receives: ready-to-map fields for Buffer's 'Add to Buffer' action."""
     text, plat = x["text"], x["platform"]
     caption, title, script = text, "", ""
     if plat in ("reels", "tiktok"):
         caption = _section(text, "CAPTION") or text
+        if plat == "tiktok":
+            caption = tiktok_caption(book, caption, x["date"])
         script = text.split("CAPTION")[0].strip() if "CAPTION" in text else ""
     elif plat == "pinterest":
         title = _section(text, "TITLE") or ""
@@ -379,7 +482,8 @@ def payload_for(book: dict, x: dict) -> dict:
     base = book.get("image_base_url", "").rstrip("/")
     img = x.get("image", "")
     return {"platform": plat, "date": x["date"], "caption": caption, "title": title,
-            "link": store_link(book), "image_url": f"{base}/{Path(img).name}" if base and img else "",
+            "link": store_link(book), "image_url": (f"{base}/{img[len('out/images/'):]}" if img.startswith("out/images/")
+                                               else f"{base}/{Path(img).name}") if base and img else "",
             "reel_script": script}
 
 
@@ -411,6 +515,37 @@ def _gql(query: str, variables: dict | None = None) -> dict:
     return out["data"]
 
 
+def tiktok_pause_until(book: dict, channels: dict[str, str], today: dt.date) -> dt.date | None:
+    """If TikTok rejected a post in the last 3 days, pause TikTok until 3 days after that failure."""
+    pf = OUT / "tiktok_pause.json"
+    saved = json.loads(pf.read_text()).get("until") if pf.exists() else None
+    until = dt.date.fromisoformat(saved) if saved else None
+    cid = channels.get("tiktok")
+    org = channels.get("_org")
+    if cid and org:
+        since = (dt.datetime.combine(today - dt.timedelta(days=3), dt.time()).strftime("%Y-%m-%dT00:00:00.000Z"))
+        try:
+            data = _gql("query { posts(first: 20, input: { organizationId: %s, filter: { status: [error], "
+                        "channelIds: [%s], startDate: %s } }) { edges { node { id dueAt } } } }"
+                        % (json.dumps(org), json.dumps(cid), json.dumps(since)))
+            for e in data["posts"]["edges"]:
+                due = e["node"].get("dueAt") or ""
+                if due:
+                    utc = dt.datetime.fromisoformat(due.replace("Z", "+00:00"))
+                    tzname = book.get("growth", {}).get("timezone", "America/Chicago")
+                    local_day = (utc + (_local_to_utc(utc.date(), "12:00", tzname).replace(tzinfo=None)
+                                        - dt.datetime(utc.year, utc.month, utc.day, 12, 0)) * -1).date()
+                    u = local_day + dt.timedelta(days=3)
+                    if not until or u > until:
+                        until = u
+        except Exception as ex:
+            print(f"  (couldn't check TikTok failures: {ex})")
+    if until and until > today:
+        pf.write_text(json.dumps({"until": until.isoformat()}))
+        return until
+    return None
+
+
 def buffer_channels() -> dict[str, str]:
     """{service: channel id} for every channel in the Buffer account."""
     found: dict[str, str] = {}
@@ -418,6 +553,7 @@ def buffer_channels() -> dict[str, str]:
     for org in orgs:
         chans = _gql("query { channels(input: { organizationId: %s }) { id name service } }"
                      % json.dumps(org["id"]))["channels"]
+        found.setdefault("_org", org["id"])
         for c in chans:
             found.setdefault(c["service"].lower(), c["id"])
             print(f"  Buffer channel: {c['service']:10} {c['name']}")
@@ -498,7 +634,13 @@ def publish(book: dict, live: bool, today: dt.date) -> int:
         except Exception as ex:
             print(f"ERROR: couldn't reach Buffer ({ex}). Check the BUFFER_API_KEY secret.")
             return sum(1 for x in due if x["auto"])
+    paused = tiktok_pause_until(book, channels, today) if (use_api and live and channels) else None
+    if paused:
+        print(f"TikTok paused until {paused} (TikTok flagged a recent post). Skipping TikTok posts before then.")
     for x in due:
+        if paused and x["platform"] == "tiktok" and x["date"] < paused.isoformat():
+            x["status"] = "skipped"
+            continue
         if not x["auto"]:
             print(f"[manual] {x['platform']}: copy today's draft from out/daily/ and post it yourself")
             continue
@@ -551,7 +693,7 @@ def publish(book: dict, live: bool, today: dt.date) -> int:
             failed += 1
     if live:
         p.write_text(json.dumps(q, indent=2, ensure_ascii=False))
-    auto_due = [x for x in due if x["auto"]]
+    auto_due = [x for x in due if x["auto"] and x["status"] != "skipped"]
     if not auto_due:
         done = [x for x in q if x["date"] in window and x["status"] == "queued"]
         if done:
@@ -653,7 +795,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("cmd", choices=["plan30", "repurpose", "images", "blog", "hubspot", "publish",
                                     "daily", "reschedule", "status", "add-platform", "drop-platform",
-                                    "buffer-check", "requeue"])
+                                    "buffer-check", "requeue", "tiktok-images"])
     ap.add_argument("text", nargs="?")
     ap.add_argument("--book", default=str(HERE / "book.json"))
     ap.add_argument("--live", action="store_true")
@@ -681,6 +823,8 @@ def main() -> None:
         if not a.text:
             sys.exit("Usage: python growth.py reschedule YYYY-MM-DD")
         reschedule(dt.date.fromisoformat(a.text))
+    elif a.cmd == "tiktok-images":
+        tiktok_images(book, today)
     elif a.cmd == "requeue":
         if not a.text:
             sys.exit("Usage: python growth.py requeue reels   (platforms: reels, facebook, tiktok)")
