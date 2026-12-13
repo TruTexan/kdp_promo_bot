@@ -852,7 +852,7 @@
     "text": "Why did I write The Quiet Frequency?\n\nBecause I kept wondering what first contact would look like if it didn't arrive with warships. What if it came as a whisper? What if the voice was dying, and the only people who noticed were the ones who'd already given up on the world?\n\nThat's how I found Slade Quintz, a retired spy hiding at a decommissioned weather station on the foggy Oregon coast. He has a Malinois with a bad hip he'll never admit to, and an android named Sebastion who is held together with duct tape and steeps tea he can't drink. Then every machine Slade owns starts pulsing to the same rhythm, and it turns out to be a cry for help from a colony of living light high above Earth.\n\nTo answer it, he needs the woman he abandoned nine years ago. A storm is coming, powerful people want the signal as a weapon, and for Slade the hardest part is staying.\n\nIt's a quiet, atmospheric, funny-and-heartbreaking science fiction thriller, written in first person, present tense.\n\nThe Quiet Frequency by Jules Rooke: https://www.amazon.com/dp/B0HS8PVDY6\n\nWhat's your favorite kind of first-contact story: the loud kind, or the quiet kind?",
     "source": "ai",
     "auto": true,
-    "status": "ready",
+    "status": "queued",
     "blocked_reasons": [],
     "review_flags": []
   },
@@ -880,7 +880,7 @@
     "text": "REEL SCRIPT\n\nHOOK (first line, on screen + VO): \"The end of the world sounds like a whisper, and that's why I wrote this book.\"\n\nSHOT 1 (0-3s): Slow push-in on fog over a coastline. Text: Why I wrote The Quiet Frequency.\n\nSHOT 2 (3-10s): VO: \"I wanted a first-contact story where the voice from the sky isn't a threat. It's a dying colony of living light, asking for help.\"\n\nSHOT 3 (10-18s): Quick cuts: a duct-taped android pouring tea, a limping Malinois, a lone cabin light. VO: \"The only people who can answer are a retired spy, his dog, and a deadpan robot butler who insists on calling the signal by its name.\"\n\nSHOT 4 (18-25s): Text on black: A storm is coming. Saving it will cost everything. VO: \"It's about guilt, second chances, and the hardest thing for a man who runs: staying.\"\n\nEND CARD (25-30s): The Quiet Frequency by Jules Rooke. Link in bio.\n\nCAPTION:\nI wrote The Quiet Frequency for readers who love wry, character-driven sci-fi with a real heart under the dry humor. A burned-out spy, a duct-taped android, a loyal dog, and one last signal from the sky. Link in bio.\n\n#SciFiThriller #FirstContact #SciFiBooks #BookRecommendations #BookTok",
     "source": "ai",
     "auto": true,
-    "status": "ready",
+    "status": "queued",
     "blocked_reasons": [],
     "review_flags": []
   },
@@ -893,9 +893,10 @@
     "text": "Why I wrote The Quiet Frequency: I wanted first contact that doesn't arrive with a bang. 🌫️\n\nWhat if the end of the world sounds like a whisper?\nA dying colony of living light. A burned-out spy. A duct-taped android who steeps tea he can't drink.\nFor Slade Quintz, saving it isn't the hardest part. Staying is.\n\nThe Quiet Frequency by Jules Rooke. Link in bio.\n\n#BookTok #SciFiBooks #FirstContact #SciFiThriller",
     "source": "ai",
     "auto": true,
-    "status": "ready",
+    "status": "error",
     "blocked_reasons": [],
-    "review_flags": []
+    "review_flags": [],
+    "error": "Invalid post: TikTok title cannot exceed 90 characters."
   },
   {
     "date": "2026-12-15",
