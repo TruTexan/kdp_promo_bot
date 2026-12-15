@@ -36,7 +36,7 @@ The Quiet Frequency by Jules Rooke is a science fiction thriller with dry humor,
 
 A dying alien mind. A burned-out spy. One last signal.
 
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the best sidekick you've ever read, human, robot, or canine?
 ```

@@ -37,7 +37,7 @@ It's science fiction with dry humor and real heartbreak, for readers who like fi
 
 "The end of the world sounds like a whisper."
 
-The Quiet Frequency by Jules Rooke: https://www.amazon.com/dp/B0HS8PVDY6
+The Quiet Frequency by Jules Rooke: https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the last book you couldn't put down until the final page?
 ```
@@ -79,7 +79,7 @@ The end of the world sounds like a whisper.
 
 THE QUIET FREQUENCY by Jules Rooke
 Science fiction thriller
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 It's also available on Kindle Unlimited, so if you're a subscriber you can start tonight. Fair warning: if you begin at 11pm, you may want to clear your morning.
 

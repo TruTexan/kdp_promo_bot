@@ -40,7 +40,7 @@ To answer it, Slade needs the woman he abandoned nine years ago. A storm is comi
 
 It's a science fiction thriller with dry humor, quiet atmosphere and real heartbreak. If you love Project Hail Mary or Slow Horses, it's about listening and being heard, trust and betrayal, second chances, found family, and the courage to stay.
 
-Get it here: https://www.amazon.com/dp/B0HS8PVDY6
+Get it here: https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the best first-contact story you've ever read?
 ```
@@ -77,7 +77,7 @@ The whole story unfolds over one week of fog and storm, from a lonely coastal st
 The end of the world sounds like a whisper.
 
 If you like character-driven, wry first-contact sci-fi and burned-out-spy thrillers, you can find The Quiet Frequency here:
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 And if you're the kind of reader who starts a book at 11pm and looks up at 2am, consider yourself warned about the fog.
 

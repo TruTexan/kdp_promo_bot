@@ -32,7 +32,7 @@ The Quiet Frequency by Jules Rooke is a science fiction thriller for readers who
 
 "The end of the world sounds like a whisper."
 
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 If a dying alien voice called out to you, would you answer or pretend you never heard it?
 ```
@@ -66,7 +66,7 @@ A dying alien mind. A burned-out spy. One last signal.
 **The Quiet Frequency** by Jules Rooke
 Science fiction thriller, available now on Kindle and in Kindle Unlimited.
 
-Read it here: https://www.amazon.com/dp/B0HS8PVDY6
+Read it here: https://www.amazon.com/dp/B0HW9KDSZ9
 
 If you do pick it up, I'd love to hear which character you end up rooting for. My money's on the dog, and the dog would never admit it.
 

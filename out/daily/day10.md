@@ -35,7 +35,7 @@ Underneath the thriller, it's really a story about guilt, second chances, and ho
 
 The Quiet Frequency is a science fiction thriller for readers of character-driven, wry first-contact sci-fi.
 
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the last story that made you care more about the people than the plot?
 ```

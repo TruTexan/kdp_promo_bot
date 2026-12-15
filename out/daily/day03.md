@@ -40,7 +40,7 @@ To answer it, Slade needs the woman he left behind. A storm is coming, and some 
 
 The Quiet Frequency by Jules Rooke is a science fiction thriller with dry humor over real heartbreak, quiet and atmospheric at first, then a thriller once the feds arrive.
 
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's your favorite unlikely sidekick in a sci-fi story: a loyal dog, a sarcastic robot, or both?
 ```

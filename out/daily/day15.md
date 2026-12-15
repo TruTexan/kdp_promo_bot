@@ -34,7 +34,7 @@ Neither he nor Slade, the retired spy he lives with at a decommissioned weather 
 
 There's a whole relationship in that. Two stubborn, worn-out characters who'd rather keep the complaint than lose the routine. That dry humor over real heartbreak is what Jules Rooke's science fiction thriller is built on. Then every machine at Cape Sorrow starts pulsing to the same rhythm, a dying colony of living light calls for help, and staying put stops being an option.
 
-If you like wry first-contact sci-fi and burned-out-spy stories with a lot of heart, you can find it here: https://www.amazon.com/dp/B0HS8PVDY6
+If you like wry first-contact sci-fi and burned-out-spy stories with a lot of heart, you can find it here: https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the best running joke you've ever found in a book?
 ```

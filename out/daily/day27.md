@@ -31,7 +31,7 @@ Then every machine Slade owns starts pulsing to the same rhythm. It's a voice, a
 
 Expect dry humor over real heartbreak, a quiet and atmospheric start, and a thriller once the feds arrive.
 
-You can find it here: https://www.amazon.com/dp/B0HS8PVDY6
+You can find it here: https://www.amazon.com/dp/B0HW9KDSZ9
 
 Now your turn: what's the best science fiction thriller you read this year?
 ```

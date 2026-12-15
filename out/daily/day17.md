@@ -36,7 +36,7 @@ The end of the world sounds like a whisper.
 
 It's for readers who like their first contact dry, atmospheric and a little heartbreaking, with a butler-bot who steeps tea he can't drink.
 
-See it here: https://www.amazon.com/dp/B0HS8PVDY6
+See it here: https://www.amazon.com/dp/B0HW9KDSZ9
 
 Now your turn: what's the best sci-fi thriller you read this year?
 ```

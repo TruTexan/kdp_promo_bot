@@ -38,7 +38,7 @@ To answer it, he needs the woman he abandoned nine years ago. A storm is coming,
 
 It's a quiet, atmospheric, funny-and-heartbreaking science fiction thriller, written in first person, present tense.
 
-The Quiet Frequency by Jules Rooke: https://www.amazon.com/dp/B0HS8PVDY6
+The Quiet Frequency by Jules Rooke: https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's your favorite kind of first-contact story: the loud kind, or the quiet kind?
 ```

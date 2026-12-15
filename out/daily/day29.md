@@ -37,7 +37,7 @@ Then the signal arrives: a dying colony of living light high above Earth, blacki
 It's a science fiction thriller with dry humor over real heartbreak, for readers who like their first contact wry and character-driven.
 
 The Quiet Frequency is on Kindle and free with Kindle Unlimited:
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 If a robot butler and a grumpy ex-spy were your only defense against the end of the world, who would you want on your side: the android, the dog, or neither?
 ```

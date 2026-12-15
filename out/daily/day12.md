@@ -40,7 +40,7 @@ It's quiet and atmospheric, with dry humor over real heartbreak, and then it tur
 
 The end of the world sounds like a whisper.
 
-Get it here: https://www.amazon.com/dp/B0HS8PVDY6
+Get it here: https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the strangest thing you've caught yourself checking first thing in the morning?
 ```

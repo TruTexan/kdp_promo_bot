@@ -39,7 +39,7 @@ Then every machine Slade owns starts pulsing to the same rhythm. It's a voice, a
 It's first-person, present tense, with dry humor over real heartbreak. Quiet and atmospheric at first, then a full thriller once the feds arrive.
 
 The Quiet Frequency by Jules Rooke
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the last book you couldn't put down until the final page?
 ```

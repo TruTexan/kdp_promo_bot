@@ -35,7 +35,7 @@ Then the signal arrives: a dying colony of living light high above Earth, blacki
 
 It's a first-person, present-tense science fiction thriller with dry humor over real heartbreak. It's quiet and atmospheric first, then a thriller once the feds arrive.
 
-The Quiet Frequency is on Kindle and free with Kindle Unlimited: https://www.amazon.com/dp/B0HS8PVDY6
+The Quiet Frequency is on Kindle and free with Kindle Unlimited: https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the best wry, character-driven first-contact story you've read?
 ```

@@ -43,7 +43,7 @@ To answer it, Slade needs the woman he abandoned nine years ago. A storm is comi
 Underneath the first-contact thriller, it's a story about being heard, trust and betrayal, second chances, found family, and the courage to stay when leaving is so much easier.
 
 The Quiet Frequency by Jules Rooke, science fiction thriller with dry humor and real heartbreak:
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the best "found family" you've ever met in a book, even if it included a robot and a dog?
 ```

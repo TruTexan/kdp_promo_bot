@@ -33,7 +33,7 @@ To answer it, Slade needs the woman he abandoned nine years ago. A storm is comi
 
 It's for readers who love character-driven, wry first contact and burned-out-spy thrillers, especially fans of Project Hail Mary and Slow Horses. Think listening and being heard, trust and betrayal, second chances, found family, and the hardest thing for a man like Slade: staying.
 
-The Quiet Frequency: https://www.amazon.com/dp/B0HS8PVDY6
+The Quiet Frequency: https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's your favorite first-contact story, and what made it stick with you?
 ```

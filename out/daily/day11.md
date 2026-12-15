@@ -47,7 +47,7 @@ To answer it, Slade needs the woman he walked away from nine years ago. A storm 
 
 It's a wry, atmospheric, first-person sci-fi thriller for readers who like their first contact with heart and a little dry wit.
 
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 If you could have one sidekick in a crisis, a loyal old dog or a deadpan butler robot, which would you pick?
 ```
@@ -84,7 +84,7 @@ If you like character-driven, wry first-contact sci-fi and burned-out-spy thrill
 
 ## Start Listening
 
-The signal is already broadcasting. [Find *The Quiet Frequency* on Amazon](https://www.amazon.com/dp/B0HS8PVDY6).
+The signal is already broadcasting. [Find *The Quiet Frequency* on Amazon](https://www.amazon.com/dp/B0HW9KDSZ9).
 ```
 
 ## tiktok — auto (Buffer) — ready

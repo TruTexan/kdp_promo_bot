@@ -38,7 +38,7 @@ If you love the wonder and warmth of Project Hail Mary and the wry, weary spycra
 
 The end of the world sounds like a whisper.
 
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the best first-contact story you've ever read, and what made it stick with you?
 ```
@@ -79,7 +79,7 @@ A storm is coming, and powerful people want the colony as a weapon. Saving Lumen
 
 *The Quiet Frequency* by Jules Rooke: a dying alien mind, a burned-out spy, one last signal.
 
-**[Get the book on Amazon](https://www.amazon.com/dp/B0HS8PVDY6)**
+**[Get the book on Amazon](https://www.amazon.com/dp/B0HW9KDSZ9)**
 ```
 
 ## tiktok — auto (Buffer) — ready

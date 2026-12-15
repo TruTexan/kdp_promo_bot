@@ -34,7 +34,7 @@ Then every machine Slade owns starts pulsing to the same rhythm, and it turns ou
 It's a science fiction thriller by Jules Rooke, with dry humor over real heartbreak, a duct-taped android butler named Sebastion, and a storm on the way.
 
 The Quiet Frequency: the end of the world sounds like a whisper.
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the best dog sidekick you've ever met in a book?
 ```

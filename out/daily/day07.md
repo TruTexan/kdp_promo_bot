@@ -35,7 +35,7 @@ Retired spy Slade Quintz has been hiding for years at Cape Sorrow, a decommissio
 
 To answer it, Slade needs the woman he abandoned nine years ago. A storm is coming, and powerful people want the colony as a weapon.
 
-If you like wry, character-driven first-contact sci-fi and burned-out-spy thrillers, it's available on Kindle (and in Kindle Unlimited, if you're a subscriber): https://www.amazon.com/dp/B0HS8PVDY6
+If you like wry, character-driven first-contact sci-fi and burned-out-spy thrillers, it's available on Kindle (and in Kindle Unlimited, if you're a subscriber): https://www.amazon.com/dp/B0HW9KDSZ9
 
 Now your turn: what's the best sci-fi thriller you read this year?
 ```
@@ -78,7 +78,7 @@ WHY IT MIGHT BE YOUR KIND OF BOOK
 
 If you like character-driven, wry first-contact sci-fi and burned-out-spy stories, this one was written for you.
 
-Read it here (also available in Kindle Unlimited): https://www.amazon.com/dp/B0HS8PVDY6
+Read it here (also available in Kindle Unlimited): https://www.amazon.com/dp/B0HW9KDSZ9
 
 ---
 

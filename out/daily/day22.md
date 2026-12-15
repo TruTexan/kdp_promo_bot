@@ -49,7 +49,7 @@ It's a first-person, present-tense science fiction thriller with dry humor over 
 
 A dying alien mind. A burned-out spy. One last signal.
 
-Get it here: https://www.amazon.com/dp/B0HS8PVDY6
+Get it here: https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the best "quiet" sci-fi story you've read, the kind that gets under your skin without ever raising its voice?
 ```

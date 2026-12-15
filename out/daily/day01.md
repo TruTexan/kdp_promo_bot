@@ -38,7 +38,7 @@ To answer it, Slade needs the woman he abandoned nine years ago. A storm is comi
 
 It's a quiet, atmospheric, wry first-contact thriller with dry humor over real heartbreak. If you like burned-out spies and found-family sci-fi, it might be your next read.
 
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 If a dying alien voice called out to you, would you answer, or pretend you didn't hear it?
 ```

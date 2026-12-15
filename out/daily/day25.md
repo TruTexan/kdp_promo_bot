@@ -37,7 +37,7 @@ Then every machine he owns starts pulsing to the same rhythm. It's a voice, and 
 
 The Quiet Frequency by Jules Rooke is a science fiction thriller for readers who like their first contact wry, atmospheric, and a little heartbroken.
 
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's a small daily habit you keep up even though nobody else would notice if you stopped?
 ```
@@ -72,7 +72,7 @@ If you like character-driven, wry first-contact sci-fi or burned-out-spy thrille
 
 *The end of the world sounds like a whisper.*
 
-**[Get The Quiet Frequency by Jules Rooke on Amazon](https://www.amazon.com/dp/B0HS8PVDY6)**
+**[Get The Quiet Frequency by Jules Rooke on Amazon](https://www.amazon.com/dp/B0HW9KDSZ9)**
 ```
 
 ## tiktok — auto (Buffer) — ready

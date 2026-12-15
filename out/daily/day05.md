@@ -38,7 +38,7 @@ To answer it, Slade needs the woman he abandoned nine years ago. A storm is comi
 
 The Quiet Frequency by Jules Rooke is a science fiction thriller with dry humor, real heartbreak, and a very good dog.
 
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the best "flaw that turns out to be a strength" you've seen in a character?
 ```

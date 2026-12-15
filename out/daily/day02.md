@@ -37,7 +37,7 @@ To answer it, Slade needs the woman he abandoned nine years ago. A storm is comi
 
 It's quiet, atmospheric, wry, and a little heartbreaking, then it turns into a thriller. If you like character-driven first-contact sci-fi, this one's for you.
 
-The Quiet Frequency by Jules Rooke: https://www.amazon.com/dp/B0HS8PVDY6
+The Quiet Frequency by Jules Rooke: https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's your favorite weather for reading a moody sci-fi story: fog, rain, or a full storm?
 ```

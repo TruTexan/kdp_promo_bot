@@ -34,7 +34,7 @@ It's a first-contact thriller about listening and being heard, trust and betraya
 
 For fans of character-driven sci-fi and burned-out-spy stories.
 
-Get it here: https://www.amazon.com/dp/B0HS8PVDY6
+Get it here: https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's the last story that made you want to stay with its characters long after the final page?
 ```

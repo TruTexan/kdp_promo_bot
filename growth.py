@@ -23,6 +23,8 @@ Commands:
   python growth.py buffer-check           # test BUFFER_API_KEY and list connected channels
   python growth.py requeue reels          # re-send Instagram posts from today on (after switching accounts)
   python growth.py tiktok-images          # give every TikTok post from today on its own image
+  python growth.py set-asin B0HW9KDSZ9    # switch the ebook ASIN in book.json and every post
+  python growth.py pause-tiktok 2026-12-26  # no TikTok posts until that date
   python growth.py add-platform x         # write posts for one more platform into the current plan
   python growth.py drop-platform pinterest
 
@@ -781,6 +783,33 @@ def requeue(plat: str, start: dt.date) -> None:
     print(f"requeue: {n} {plat} post(s) from {start} will be sent again on the next run")
 
 
+def set_asin(book: dict, new: str) -> None:
+    """Switch the ebook ASIN everywhere: book.json and every post, plan and export file in out/."""
+    new = new.strip().upper()
+    if not re.fullmatch(r"[A-Z0-9]{10}", new):
+        sys.exit(f"'{new}' doesn't look like an ASIN (10 letters/numbers, e.g. B0HW9KDSZ9)")
+    old = (book.get("asin_ebook") or "").strip()
+    bj = HERE / "book.json"
+    data = json.loads(bj.read_text())
+    data["asin_ebook"] = new
+    bj.write_text(json.dumps(data, indent=2, ensure_ascii=False))
+    changed, hits = 0, 0
+    if old and old != new:
+        for f in list(OUT.rglob("*")):
+            if f.is_file() and f.suffix.lower() in (".json", ".csv", ".md", ".ics", ".txt"):
+                t = f.read_text(errors="ignore")
+                if old in t:
+                    hits += t.count(old); f.write_text(t.replace(old, new)); changed += 1
+    print(f"set-asin: {old or '(none)'} -> {new}; updated book.json and {changed} files ({hits} links)")
+
+
+def pause_platform(plat: str, until: dt.date) -> None:
+    if plat != "tiktok":
+        sys.exit("Only TikTok can be paused this way: python growth.py pause-tiktok 2026-12-26")
+    (OUT / "tiktok_pause.json").write_text(json.dumps({"until": until.isoformat()}))
+    print(f"pause-tiktok: no TikTok posts before {until}. Delete out/tiktok_pause.json to resume sooner.")
+
+
 def status() -> None:
     q = json.loads((OUT / "queue.json").read_text())
     dates = sorted({x["date"] for x in q})
@@ -795,7 +824,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("cmd", choices=["plan30", "repurpose", "images", "blog", "hubspot", "publish",
                                     "daily", "reschedule", "status", "add-platform", "drop-platform",
-                                    "buffer-check", "requeue", "tiktok-images"])
+                                    "buffer-check", "requeue", "tiktok-images", "set-asin", "pause-tiktok"])
     ap.add_argument("text", nargs="?")
     ap.add_argument("--book", default=str(HERE / "book.json"))
     ap.add_argument("--live", action="store_true")
@@ -823,6 +852,14 @@ def main() -> None:
         if not a.text:
             sys.exit("Usage: python growth.py reschedule YYYY-MM-DD")
         reschedule(dt.date.fromisoformat(a.text))
+    elif a.cmd == "set-asin":
+        if not a.text:
+            sys.exit("Usage: python growth.py set-asin B0HW9KDSZ9")
+        set_asin(book, a.text)
+    elif a.cmd == "pause-tiktok":
+        if not a.text:
+            sys.exit("Usage: python growth.py pause-tiktok 2026-12-26")
+        pause_platform("tiktok", dt.date.fromisoformat(a.text))
     elif a.cmd == "tiktok-images":
         tiktok_images(book, today)
     elif a.cmd == "requeue":

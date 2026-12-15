@@ -37,7 +37,7 @@ It's a voice: a dying colony of living light high above Earth, blacking out the 
 It's a first-person, present-tense thriller with dry humor over real heartbreak. It's quiet and atmospheric at first, then it picks up speed.
 
 The Quiet Frequency is on Kindle and free with Kindle Unlimited:
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's your favorite kind of first-contact story: quiet and eerie, or full-on thriller?
 ```

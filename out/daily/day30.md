@@ -39,7 +39,7 @@ To answer it, Slade needs the woman he left behind. A storm is coming, and power
 I wanted dry humor sitting right on top of real heartbreak, and a hero for whom the hardest part of saving the world is staying.
 
 The Quiet Frequency by Jules Rooke, a science fiction thriller:
-https://www.amazon.com/dp/B0HS8PVDY6
+https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's your favorite kind of first-contact story: awe-struck, creepy, or quietly heartbreaking?
 ```

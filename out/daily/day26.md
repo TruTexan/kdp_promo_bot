@@ -40,7 +40,7 @@ To answer it, Slade needs the woman he abandoned nine years ago. A storm is comi
 
 It's a science fiction thriller about first contact, trust, second chances, and found family, with dry humor over real heartbreak.
 
-Get it here: https://www.amazon.com/dp/B0HS8PVDY6
+Get it here: https://www.amazon.com/dp/B0HW9KDSZ9
 
 What's your favorite kind of first-contact story: the quiet, atmospheric kind or the all-out thriller?
 ```
