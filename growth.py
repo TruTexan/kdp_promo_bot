@@ -24,6 +24,8 @@ Commands:
   python growth.py requeue reels          # re-send Instagram posts from today on (after switching accounts)
   python growth.py tiktok-images          # give every TikTok post from today on its own image
   python growth.py set-asin B0HW9KDSZ9    # switch the ebook ASIN in book.json and every post
+  python growth.py load-refresh           # swap in out/refresh.json (a hand-made batch of posts)
+  python growth.py clear-buffer [--live]  # delete posts still waiting in Buffer (dry run first)
   python growth.py pause-tiktok 2026-12-26  # no TikTok posts until that date
   python growth.py add-platform x         # write posts for one more platform into the current plan
   python growth.py drop-platform pinterest
@@ -468,7 +470,9 @@ def payload_for(book: dict, x: dict) -> dict:
     """What Zapier receives: ready-to-map fields for Buffer's 'Add to Buffer' action."""
     text, plat = x["text"], x["platform"]
     caption, title, script = text, "", ""
-    if plat in ("reels", "tiktok"):
+    if x.get("final"):
+        pass  # hand-written refresh posts go out exactly as written
+    elif plat in ("reels", "tiktok"):
         caption = _section(text, "CAPTION") or text
         if plat == "tiktok":
             caption = tiktok_caption(book, caption, x["date"])
@@ -767,7 +771,7 @@ def _write_buffer_csv(q: list) -> None:
         w.writerow(["date", "time", "platform", "text", "image", "status"])
         for x in q:
             if x["auto"]:
-                w.writerow([x["date"], x["time"], x["platform"], x["text"], x["image"], x["status"]])
+                w.writerow([x["date"], x.get("time", ""), x["platform"], x["text"], x.get("image", ""), x["status"]])
 
 
 def requeue(plat: str, start: dt.date) -> None:
@@ -810,6 +814,59 @@ def pause_platform(plat: str, until: dt.date) -> None:
     print(f"pause-tiktok: no TikTok posts before {until}. Delete out/tiktok_pause.json to resume sooner.")
 
 
+def load_refresh(path: Path) -> None:
+    """Swap in a hand-made batch of posts (out/refresh.json): every old post from the batch's
+    first day onward is retired, and the new ones take their place."""
+    new = json.loads(path.read_text())
+    start = min(x["date"] for x in new)
+    src = new[0].get("source")
+    p = OUT / "queue.json"
+    q = [x for x in json.loads(p.read_text()) if x.get("source") != src]
+    retired = 0
+    for x in q:
+        if x["date"] >= start and x["status"] in ("ready", "queued", "error", "skipped"):
+            x["status"] = "replaced"; retired += 1
+    q += new
+    q.sort(key=lambda x: (x["date"], x["platform"]))
+    p.write_text(json.dumps(q, indent=2, ensure_ascii=False))
+    _write_buffer_csv(q)
+    print(f"load-refresh: retired {retired} old posts from {start}; added {len(new)} new posts "
+          f"({start} to {max(x['date'] for x in new)})")
+
+
+def clear_buffer(book: dict, live: bool) -> None:
+    """Delete every post still waiting in Buffer (scheduled or failed) on the bot's channels."""
+    if not os.environ.get("BUFFER_API_KEY", "").strip():
+        sys.exit("BUFFER_API_KEY is empty in .env")
+    ch = buffer_channels()
+    ids = [v for k, v in ch.items() if not k.startswith("_")]
+    found = []
+    for status in ("scheduled", "error"):
+        after = None
+        while True:
+            page = _gql("query { posts(first: 50%s, input: { organizationId: %s, filter: { status: [%s], channelIds: %s } }) "
+                        "{ edges { node { id dueAt channelId text } } pageInfo { hasNextPage endCursor } } }"
+                        % ((", after: %s" % json.dumps(after)) if after else "", json.dumps(ch["_org"]), status,
+                           json.dumps(ids)))["posts"]
+            found += [(status, e["node"]) for e in page["edges"]]
+            if not page["pageInfo"]["hasNextPage"]:
+                break
+            after = page["pageInfo"]["endCursor"]
+    names = {v: k for k, v in ch.items()}
+    for status, n in found:
+        label = (f"{names.get(n['channelId'], '?'):9} {(n.get('dueAt') or '')[:16]:16} {status:9} "
+                 f"{(n.get('text') or '')[:50]!r}")
+        if not live:
+            print("[dry-run] would delete", label); continue
+        try:
+            _gql("mutation($input: DeletePostInput!) { deletePost(input: $input) { __typename } }",
+                 {"input": {"id": n["id"]}})
+            print("deleted", label)
+        except Exception as ex:
+            print("ERROR deleting", label, "->", ex)
+    print(f"clear-buffer: {len(found)} waiting/failed post(s) {'deleted' if live else 'found (add --live to delete them)'}")
+
+
 def status() -> None:
     q = json.loads((OUT / "queue.json").read_text())
     dates = sorted({x["date"] for x in q})
@@ -824,7 +881,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("cmd", choices=["plan30", "repurpose", "images", "blog", "hubspot", "publish",
                                     "daily", "reschedule", "status", "add-platform", "drop-platform",
-                                    "buffer-check", "requeue", "tiktok-images", "set-asin", "pause-tiktok"])
+                                    "buffer-check", "requeue", "tiktok-images", "set-asin", "pause-tiktok", "load-refresh", "clear-buffer"])
     ap.add_argument("text", nargs="?")
     ap.add_argument("--book", default=str(HERE / "book.json"))
     ap.add_argument("--live", action="store_true")
@@ -852,6 +909,10 @@ def main() -> None:
         if not a.text:
             sys.exit("Usage: python growth.py reschedule YYYY-MM-DD")
         reschedule(dt.date.fromisoformat(a.text))
+    elif a.cmd == "load-refresh":
+        load_refresh(OUT / (a.text or "refresh.json"))
+    elif a.cmd == "clear-buffer":
+        clear_buffer(book, a.live)
     elif a.cmd == "set-asin":
         if not a.text:
             sys.exit("Usage: python growth.py set-asin B0HW9KDSZ9")
